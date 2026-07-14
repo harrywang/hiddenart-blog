@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generate AI Art with &#8220;Hidden&#8221; Text/Image using Stable Diffusion and ControlNet</title>
+<style>
+ body{max-width:46rem;margin:0 auto;padding:2rem 1.25rem;
+      font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1a1a1a}
+ img{max-width:100%;height:auto}
+ pre{overflow-x:auto;background:#f6f8fa;padding:1rem;border-radius:6px}
+ a{color:#0b6bcb}
+ .meta{color:#666;font-size:.9rem}
+ hr{border:0;border-top:1px solid #e5e5e5;margin:2rem 0}
+</style></head><body>
+<p><a href="../index.html">&larr; All posts</a></p>
+<h1>Generate AI Art with &#8220;Hidden&#8221; Text/Image using Stable Diffusion and ControlNet</h1>
+<p class="meta">Mon Jul 17 2023</p>
+<hr>
+<p>If you don't have access to SD WebUI, you can use our easy-to-use online tool at <a href="https://hiddenart.ai">HiddenArt.AI</a> to replicate the results shown in this tutorial.</p>
+<p><button type="button" class="rounded-md bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"><a style="text-decoration:none; color:white;" href="https://hiddenart.ai/ ">Try it for free</a ></button></p>
+<p>This tutorial shows how to generate AI art with &quot;hidden&quot; text/image using <a href="https://github.com/AUTOMATIC1111/stable-diffusion-webui">Stable Diffusion WebUI</a>. As shown in the following example, you can clearly see &quot;New York&quot; when viewing the image in distance but the text is hardly seen when zoomed in (see the full prompt and parameters of the image <a href="https://replicable.art/asset/64b5b05943c8a381a923d6f1">here</a>.)</p>
+<p><img decoding="async" src="../media/00051-2991551223.png"/></p>
+<p>This tutorial can also be applied to generate art with hidden images. Take a look at the picture below in the distance and you should be able to spot 'the Girl with a Pearl Earring' (see the full prompt and parameters of the image <a href="https://replicable.art/asset/6501835199c8c04016631a03">here</a>.).</p>
+<p><img decoding="async" src="../media/9ce933d4658b329de051f4da72f419d46b6ce892ace1b5c4f00689f30e2f4afb-1.png" /></p>
+<p>There are only three simple steps:</p>
+<ol>
+<li>create an image file with text you want, e.g., New York, Shanghai, etc. or find a reference image.</li>
+<li>load a ControlNet QR Code model</li>
+<li>choose a prompt and generate</li>
+</ol>
+<p>The details are as follows:</p>
+<ol>
+<li>You can use <a href="https://www.imagetotext.info/text-to-image">https://www.imagetotext.info/text-to-image</a> or any image editting tool to create an image file with text as the one below (right click to save for this tutorial)</li>
+</ol>
+<p><img decoding="async" src="../media/nyc.png"/></p>
+<ol start="2">
+<li>Install ControlNet and add <a href="https://huggingface.co/monster-labs/control_v1p_sd15_qrcode_monster/resolve/main/control_v1p_sd15_qrcode_monster.safetensors">control_v1p_sd15_qrcode_monster.safetensors</a> model from <a href="https://huggingface.co/monster-labs/control_v1p_sd15_qrcode_monster/tree/main">this repo</a>. You can follow <a href="https://takin.ai/learn/how-to-install-controlnet-v1-1-in-automatic1111-webui">our tutorial on ControlNet installation</a> for this step.</li>
+</ol>
+<p><img decoding="async" src="../media/Screenshot-2023-07-18-at-6.19.57-AM.png" /></p>
+<ol start="3">
+<li>load the text image file and qr-code ControlNet model and configure ControlNet as shown below:</li>
+</ol>
+<p><img decoding="async" src="../media/Screenshot-2023-07-18-at-6.33.08-AM.png" /></p>
+<p>Then, enter a prompt and genreation parameters to generate the images (you can copy and paste the prompt and parameters at <a href="https://replicable.art/asset/64b5b05943c8a381a923d6f1">https://replicable.art/asset/64b5b05943c8a381a923d6f1</a>. Note that <a href="https://civitai.com/models/4823">deliberate_v2</a> was used as the base model.</p>
+<p>We used the following prompt:</p>
+<blockquote>
+<p>a giant golden sci - fi city by greg rutkowski, sung choi, mitchell mohrhauser, maciej kuciara, johnson ting, maxim verehin, peter konig, 8 k photorealistic, cinematic lighting, hd, high details, dramatic, atmosphereric, trending on artstation </p>
+</blockquote>
+<p>And the generation parameters are shown below:</p>
+<p><img decoding="async" src="../media/qr-controlnet1.png" /></p>
+<p>You can try to set the seed to random (-1) and generate more images to choose the one you like - that's it!</p>
+<p>As a practice, try the following prompt from <a href="https://replicable.art/asset/64809b18c0490f0c72876866">https://replicable.art/asset/64809b18c0490f0c72876866</a>:</p>
+<blockquote>
+<p>a science - fiction city by the lake, with gigantic futuristic buildings, a whale in the sky, midnight, andreas rocha, krenz cushart, artstation, concept art, smooth, sharp focus, 8 k, octane render, volumetric, vivid, beautiful, hyperrealism, pearlescent, reflective, shimmering, highly detailed</p>
+</blockquote>
+<p>You should get an image similar to the one below:</p>
+<p><img decoding="async" src="../media/nyc1.png" /></p>
+<p>Compared to hidden text, it's easier to generate hidden image. Instead of creating an image file with text in step 2, you only need to find an image and upload to ControlNet.</p>
+<p>Here you can right click this image to save for this tutorial.</p>
+<p><img decoding="async" src="../media/girl-with-pearlearing.png"/><br />
+<img decoding="async" src="../media/girl-with-pearlearing-controlnet-1024x984.png"  /></p>
+<p>You can adjust the control weight to your preference.</p>
+<p>Here's the prompt for your reference:<br />
+<a href="https://replicable.art/asset/6501835199c8c04016631a03">https://replicable.art/asset/6501835199c8c04016631a03</a></p>
+<blockquote>
+<p>prompt: Medieval village scene with busy streets and castle in the distance<br />
+negative prompt: person, animal, Watermark, Text, censored, deformed, bad anatomy, disfigured, poorly drawn face, mutated, extra limb, ugly, poorly drawn hands, missing limb, floating limbs, disconnected limbs, disconnected head, malformed hands, long neck, mutated hands and fingers, bad hands, missing fingers, cropped, worst quality, low quality, mutation, poorly drawn, huge calf, bad hands, fused hand, missing hand, disappearing arms, disappearing thigh, disappearing calf, disappearing legs, missing fingers, fused fingers, abnormal eye proportion, Abnormal hands, abnormal legs, abnormal feet, abnormal fingers</p>
+</blockquote>
+<p>As practice, you can try to create a spiral town using the following prompt and image:<br />
+<a href="https://replicable.art/asset/6511a2ee14012eee3a039db3">https://replicable.art/asset/6511a2ee14012eee3a039db3</a>:</p>
+<p><img decoding="async" src="../media/spiral.png"/></p>
+<p>You should get an image similar to this:</p>
+<p><img decoding="async" src="../media/00025-316230348.png"  /></p>
+<p>Or a checkerboard town<br />
+<a href="https://replicable.art/asset/6511a30e14012eee3a039db4">https://replicable.art/asset/6511a30e14012eee3a039db4</a>:</p>
+<p><img decoding="async" src="../media/checkers_mid-1.png"/><br />
+<img decoding="async" src="../media/00044-2194390639.png"/></p>
+
+</body></html>

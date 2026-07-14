@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoRA: Low-Rank Adaptation of Large Language Models</title>
+<style>
+ body{max-width:46rem;margin:0 auto;padding:2rem 1.25rem;
+      font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1a1a1a}
+ img{max-width:100%;height:auto}
+ pre{overflow-x:auto;background:#f6f8fa;padding:1rem;border-radius:6px}
+ a{color:#0b6bcb}
+ .meta{color:#666;font-size:.9rem}
+ hr{border:0;border-top:1px solid #e5e5e5;margin:2rem 0}
+</style></head><body>
+<p><a href="../index.html">&larr; All posts</a></p>
+<h1>LoRA: Low-Rank Adaptation of Large Language Models</h1>
+<p class="meta">Sun Apr 02 2023</p>
+<hr>
+<h2>Abstract</h2>
+<p>An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example — deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at this <a href="https://github.com/microsoft/LoRA">URL</a>.</p>
+<p><a href="https://arxiv.org/abs/2106.09685">Full Paper</a><br />
+<a href="https://github.com/microsoft/LoRA">Code</a></p>
+
+</body></html>

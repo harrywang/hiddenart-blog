@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to come up with a good prompt for Stable Diffusion</title>
+<style>
+ body{max-width:46rem;margin:0 auto;padding:2rem 1.25rem;
+      font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1a1a1a}
+ img{max-width:100%;height:auto}
+ pre{overflow-x:auto;background:#f6f8fa;padding:1rem;border-radius:6px}
+ a{color:#0b6bcb}
+ .meta{color:#666;font-size:.9rem}
+ hr{border:0;border-top:1px solid #e5e5e5;margin:2rem 0}
+</style></head><body>
+<p><a href="../index.html">&larr; All posts</a></p>
+<h1>How to come up with a good prompt for Stable Diffusion</h1>
+<p class="meta">Sun Feb 11 2024</p>
+<hr>
+<blockquote>
+<p>The descriptions I come up are often limited to basic phrases like &quot;a dog playing on the beach,&quot; and the generated images often fall short of expectations.</p>
+</blockquote>
+<p>It's hard: describing images is challenging, and doing so in a way that suits Stable Diffusion's format is even more difficult. </p>
+<p>There has been many tutorials and studies on prompt engieering for stable diffusion, e.g, a good summary can be found <a href="https://github.com/Maks-s/sd-akashic">here</a>. </p>
+<p>However, I want to share a simple workflow I use to come up with prompts I like by learning from others, similar to our <a href="https://hiddenart.ai/blog/remixing">remixing</a> feature.</p>
+<p>I will illustrate the workflow by showing how I created the following <a href="https://hiddenart.ai/asset/65c6ad6d749aaca125c7bacb">Van Gogh style image</a>:</p>
+<p><img decoding="async" src="../media/vincent-1.png" alt="" width="600"/></p>
+<p>Only three steps:</p>
+<p>Step 1: go to <a href="https://civitai.com/images">https://civitai.com/images</a>, browse or search to find an image you like. For example, I searched &quot;van gogh&quot;:</p>
+<p><img decoding="async" src="../media/search-vangogh.png" alt="" width="800"/></p>
+<p>and found the following one I like: <a href="https://civitai.com/images/4315914">https://civitai.com/images/4315914</a>.</p>
+<p><img decoding="async" src="../media/result-vangogh.png" alt="" width="600"/></p>
+<p>Step 2: Get the prompt and revise.</p>
+<p>The original prompt is:</p>
+<pre><code>Van gogh oil painting with very rough paint strokes, 
+low detail impressionistic painting, visible paint strokes, 
+An officer with a lady hiking on a forested mountain, 
+with a view over a dramatic landscape, man holding lady</code></pre>
+<p>I use the simple template [subject/object] + [modifier] + [magic words] as shown below to revise the prompt. I often found that many prompts have too many words that are not necessary 🤐🤭.</p>
+<p><img decoding="async" src="../media/sd-template.png" alt="" width="1000"/></p>
+<pre><code>a man walking on a forested mountain, 
+with a view over a dramatic landscape, 
+van gogh oil painting with very rough paint strokes, 
+low detail impressionistic painting, visible paint strokes, 8k</code></pre>
+<p>Step 3: Generate images using the prompt and experiment with different parameters. For example, you can change the Control Weight (the higher the value the easier to see the hidden text) and generate different batches to choose the one you like (the seed is random so each batch is different - hope some of them will surprise you).</p>
+<p><img decoding="async" src="../media/Screenshot-2024-02-11-at-10.54.11-AM.png" alt="" width="1000" /></p>
+<p>Hope this workflow can be useful. Don't forget to share your best work to the featured gallery:</p>
+<p><img decoding="async" src="../media/share.png" alt="" width="300"/></p>
+
+</body></html>

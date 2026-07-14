@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generate a “brand-new” logo using Stable Diffusion and ControlNet</title>
+<style>
+ body{max-width:46rem;margin:0 auto;padding:2rem 1.25rem;
+      font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1a1a1a}
+ img{max-width:100%;height:auto}
+ pre{overflow-x:auto;background:#f6f8fa;padding:1rem;border-radius:6px}
+ a{color:#0b6bcb}
+ .meta{color:#666;font-size:.9rem}
+ hr{border:0;border-top:1px solid #e5e5e5;margin:2rem 0}
+</style></head><body>
+<p><a href="../index.html">&larr; All posts</a></p>
+<h1>Generate a “brand-new” logo using Stable Diffusion and ControlNet</h1>
+<p class="meta">Fri Aug 04 2023</p>
+<hr>
+<p>In this tutorial we'll show you how to use A1111 WebUI to make a completely new logo. We'll take the Snapchat logo and give it a fresh twist.<br />
+Whether you're a design novice or a pro, this guide will walk you through the easy steps to turn a familiar logo into something unique. Let's get started!</p>
+<p><img decoding="async" src="../media/Snapchat1-min-1024x736.png"></p>
+<p>To see the full paramaters of this image, please click <a href="https://replicable.art/asset/64d0c5d3c266932618d2fe0f">here</a></p>
+<h2>Step 1: Set the Parameters</h2>
+<p>To begin, you can find a model you like. In this tutorial, we will use the revAnimated_v122 model, but feel free to choose any other model that suits your needs. Set the prompt and parameters according to your preferences.Here I put my parameters for reference. </p>
+<p><img decoding="async" src="../media/Parameter1-e1691394781471-1024x229.png" /><br />
+<img decoding="async" src="../media/Parameter2-1024x463.png"></p>
+<p>To understand the meanings and functions of these parameters, refer to this link:</p>
+<p><strong><a href="https://takin.ai/learn/basic-stable-diffusion-text2image-parameters">https://takin.ai/learn/basic-stable-diffusion-text2image-parameters</a></strong></p>
+<h2>Step 2: Prepare a logo image</h2>
+<p>In this step, we will locate a suitable Snapchat logo image and ensure that the color value of the logo is #000 (black), while the background color is #fff (white). Here I find my snapchat logo from Font Awesome :<br />
+<strong><a href="https://fontawesome.com/">https://fontawesome.com/</a></strong>. </p>
+<p><img decoding="async" src="../media/Snapchat-logo2-e1691403622686.png"></p>
+<p>Keep in mind that images obtained from Font Awesome do not come with pre-set backgrounds. The most efficient and straightforward approach is to locate a logo on Font Awesome, change its color to black, and make a screenshot of the logo.</p>
+<h2>Step 3: Generating the new appearance of the logo</h2>
+<ol>
+<li>Import the Snapchat logo image prepared in Step 2 into ControlNet.</li>
+</ol>
+<p>For more information on how to install ControlNet, please refer to this link: <strong><a href="https://takin.ai/learn/how-to-install-controlnet-v1-1-in-automatic1111-webui">https://takin.ai/learn/how-to-install-controlnet-v1-1-in-automatic1111-webui</a></strong></p>
+<p><img decoding="async" src="../media/snapchat-in-ControlNet-1024x512.png" ></p>
+<ol start="2">
+<li>Set the appropriate preprocessor and model settings within ControlNet. Adjust the control weight to a value according to your preference to achieve the desired influence on the output.<br />
+<img decoding="async" src="../media/Parameter4-1-1024x786.png"></li>
+</ol>
+<h2>Step 4: Generate</h2>
+<p>Click Generate and you will see your picture.</p>
+<h2>Test</h2>
+<p>Now we put prompts and enable ControlNet to generated the picture:</p>
+<p><img decoding="async" src="../media/Snapchat4-min-736x1024.png"></p>
+<p>To see the full parameters of this image, please click <a href="https://replicable.art/asset/64d0c5e7c266932618d2fe10">here</a></p>
+<p>Two TikTok logos</p>
+<p><img decoding="async" src="../media/Tiktok11-min-736x1024.png"></p>
+<p>To see the full parameters of this image, please click <a href="https://replicable.art/asset/64d0c604c266932618d2fe12">here</a></p>
+<p><img decoding="async" src="../media/Tiktok2-min-1024x736.png" ></p>
+<p>To see the full parameters of this image, please click <a href="https://replicable.art/asset/64d0c5f8c266932618d2fe11">here</a></p>
+<h2>Additional Tips:</h2>
+<ul>
+<li>Feel free to experiment with different Stable Diffusion models, prompts, to explore a wide range of creative possibilities.</li>
+<li>Optimize the control weight based on your preferences to fine-tune the output.</li>
+</ul>
+
+</body></html>

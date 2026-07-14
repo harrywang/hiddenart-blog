@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>(DragGAN) Drag Your GAN: Interactive Point-based Manipulation on the Generative Image Manifold</title>
+<style>
+ body{max-width:46rem;margin:0 auto;padding:2rem 1.25rem;
+      font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1a1a1a}
+ img{max-width:100%;height:auto}
+ pre{overflow-x:auto;background:#f6f8fa;padding:1rem;border-radius:6px}
+ a{color:#0b6bcb}
+ .meta{color:#666;font-size:.9rem}
+ hr{border:0;border-top:1px solid #e5e5e5;margin:2rem 0}
+</style></head><body>
+<p><a href="../index.html">&larr; All posts</a></p>
+<h1>(DragGAN) Drag Your GAN: Interactive Point-based Manipulation on the Generative Image Manifold</h1>
+<p class="meta">Mon Jun 12 2023</p>
+<hr>
+<h2>Abstract</h2>
+<p>Synthesizing visual content that meets users' needs often requires flexible and precise controllability of the pose, shape, expression, and layout of the generated objects. Existing approaches gain controllability of generative adversarial networks (GANs) via manually annotated training data or a prior 3D model, which often lack flexibility, precision, and generality. In this work, we study a powerful yet much less explored way of controlling GANs, that is, to &quot;drag&quot; any points of the image to precisely reach target points in a user-interactive manner, as shown in Fig.1. To achieve this, we propose DragGAN, which consists of two main components: 1) a feature-based motion supervision that drives the handle point to move towards the target position, and 2) a new point tracking approach that leverages the discriminative generator features to keep localizing the position of the handle points. Through DragGAN, anyone can deform an image with precise control over where pixels go, thus manipulating the pose, shape, expression, and layout of diverse categories such as animals, cars, humans, landscapes, etc. As these manipulations are performed on the learned generative image manifold of a GAN, they tend to produce realistic outputs even for challenging scenarios such as hallucinating occluded content and deforming shapes that consistently follow the object's rigidity. Both qualitative and quantitative comparisons demonstrate the advantage of DragGAN over prior approaches in the tasks of image manipulation and point tracking. We also showcase the manipulation of real images through GAN inversion.</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2305.10973">Paper</a></li>
+<li><a href="https://github.com/XingangPan/DragGAN">Official code repo</a></li>
+<li><a href="https://github.com/Zeqiang-Lai/DragGAN">Unofficial code repo</a></li>
+</ul>
+<h2>Testing</h2>
+<p>We tested the unoffical demo and it worked only for the pre-loaded images not for our uploaded images (<a href="https://github.com/Zeqiang-Lai/DragGAN/issues/59">issue reported</a>):</p>
+<p><img loading="lazy" decoding="async" src="../media/draggan.png" alt="" width="800" height="504" class="alignnone size-full wp-image-78" srcset="../media/draggan.png 800w, https://blog.hiddenart.ai/wp-content/uploads/2023/06/draggan-300x189.png 300w, https://blog.hiddenart.ai/wp-content/uploads/2023/06/draggan-768x484.png 768w" sizes="auto, (max-width: 800px) 100vw, 800px" /></p>
+
+</body></html>

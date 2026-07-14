@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creating Interior Design with Stable Diffusion</title>
+<style>
+ body{max-width:46rem;margin:0 auto;padding:2rem 1.25rem;
+      font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1a1a1a}
+ img{max-width:100%;height:auto}
+ pre{overflow-x:auto;background:#f6f8fa;padding:1rem;border-radius:6px}
+ a{color:#0b6bcb}
+ .meta{color:#666;font-size:.9rem}
+ hr{border:0;border-top:1px solid #e5e5e5;margin:2rem 0}
+</style></head><body>
+<p><a href="../index.html">&larr; All posts</a></p>
+<h1>Creating Interior Design with Stable Diffusion</h1>
+<p class="meta">Wed Sep 20 2023</p>
+<hr>
+<p>Guess how long it takes to go from Figure 1 to Figure 2?</p>
+<p><img decoding="async" src="../media/rough-apt1.png"  /><br />
+<img decoding="async" src="../media/finished-apt1-1.png" /></p>
+<p>(see the full prompt and parameters of the image <a href="https://replicable.art/asset/650be9f54af59bf413cfd7b4">here</a>)</p>
+<p>The answer is, two minutes.</p>
+<p>In this tutorial, you'll learn how to create an interior design diagram using Stable Diffusion. By the end, you'll be able to swiftly create stunning interior design images. </p>
+<h2>Step 1: Find a rough drawing and resize it</h2>
+<p>You'll need a rough drawing of the house or apartment you want to renovate. In our case, we'll use a rough drawing of an apartment downloaded from Google. Once you have your rough drawing, resize it to a suitable dimension. Make sure it's not too large or too small. In our case,  the image size is 768x512 pixels. This step ensures that the final design matches the scale of your rough drawing.</p>
+<h2>Step 2: Upload image to ControlNet</h2>
+<p>Before doing so, please ensure you have the ControlNet plugin installed. If you're unfamiliar with the installation process, refer to the relevant installation article for guidance.</p>
+<p><a href="https://takin.ai/learn/how-to-install-controlnet-v1-1-in-automatic1111-webui">https://takin.ai/learn/how-to-install-controlnet-v1-1-in-automatic1111-webui</a></p>
+<p>Load your resized rough drawing into ControlNet and select Canny model. Canny model is excellent for capturing lots of small details from the original picture, such as hair, patterns on clothes, background trees, and textures of buildings. So, if you want to make a picture with a lot of details, using the canny model is a good way to go. Then click enable. </p>
+<p><img decoding="async" src="../media/ControlNet-Parameter-1024x921.png" /></p>
+<p>Now you can find a model you like for your image, you can visit <a href="https://civitai.com/">https://civitai.com/</a> to get one. For this tutorial, we'll use &quot;deliberate_v2&quot; model. You are more than encouraged to choose a lora related to interior design that you'd like to apply to your image. In our case I selected &quot;XSarchitectural-7Modern&quot; to achieve a modern aesthetic.</p>
+<h2>Step 3: Prepare your prompt and set your parameters</h2>
+<p>Now input your prompt in &quot;txt2img&quot; . Describe what you want to add to your apartment, such as a sofa and greenery. Be specific to get the desired outcome. Here's my prompt and parameters for reference.  you can You can refer to additional articles for more information on each parameter's purpose.</p>
+<p><a href="https://takin.ai/learn/basic-stable-diffusion-text2image-parameters">https://takin.ai/learn/basic-stable-diffusion-text2image-parameters</a></p>
+<p><img decoding="async" src="../media/txt2img-Parameters.png"  /></p>
+<p>Click generate and you will get your interior design image. </p>
+<p>Here I have some lobby designs and restautant designs.</p>
+<p><img decoding="async" src="../media/rough-hotel1.png" /><br />
+<img decoding="async" src="../media/finished-lobby-1-1.png"  /></p>
+<p>(see the full prompt and parameters of the image <a href="https://replicable.art/asset/650bea61c66e13c7ee234eef">here</a>)</p>
+<p><img decoding="async" src="../media/rough-restaurant.jpg"  /><br />
+<img decoding="async" src="../media/Finished-restaurant1-2.png" /></p>
+<p>(see the full prompt and parameters of the image <a href="https://replicable.art/asset/650bea6fc66e13c7ee234ef0">here</a>)</p>
+<p><img decoding="async" src="../media/rough-apt2.png"  /><br />
+<img decoding="async" src="../media/finished-apt1-2.png"  /></p>
+<p>(see the full prompt and parameters of the image <a href="https://replicable.art/asset/650bea3fc66e13c7ee234eee">here</a>)</p>
+
+</body></html>

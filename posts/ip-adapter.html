@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Image Style Transfer with IP-Adapter</title>
+<style>
+ body{max-width:46rem;margin:0 auto;padding:2rem 1.25rem;
+      font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1a1a1a}
+ img{max-width:100%;height:auto}
+ pre{overflow-x:auto;background:#f6f8fa;padding:1rem;border-radius:6px}
+ a{color:#0b6bcb}
+ .meta{color:#666;font-size:.9rem}
+ hr{border:0;border-top:1px solid #e5e5e5;margin:2rem 0}
+</style></head><body>
+<p><a href="../index.html">&larr; All posts</a></p>
+<h1>Mastering Image Style Transfer with IP-Adapter</h1>
+<p class="meta">Wed Oct 18 2023</p>
+<hr>
+<p>The IP-Adapter, a sophisticated ControlNet model developed by Tencent AI Studio, can be seamlessly accessed through the Webui interface. This unique feature adeptly discerns both artistic style and content within reference images, subsequently generating comparable works of art.</p>
+<h2>Setup IP-Adapter:</h2>
+<p>To begin, download the <a href="https://huggingface.co/lllyasviel/sd_control_collection/tree/main" title="IP Adapter ControlNets">IP Adapter ControlNets</a> from huggingface, acquire any additional ControlNet models of your preference.</p>
+<p><img decoding="async" src="../media/IP-adapter-huggingface-1024x238.png"></p>
+<p>Put them in your <code>stable-diffusion-webui\models\ControlNet</code> folder. </p>
+<h2>Configure IP-Adapter</h2>
+<p>Initiate the Webui, choose the model you like. Here we use revAnimated model and choose 3M SDE Karras as simpler.  To maximize the IP Adapter's functionality,<strong> we do not put any prompts.</strong></p>
+<p><img decoding="async" src="../media/IP-adapter1-1024x529.png" ></p>
+<p>Drop an image onto ControlNet, choose IP-Adapter.</p>
+<p><img decoding="async" src="../media/controlnet-withpic-1024x968.png" ></p>
+<p>Click generate.</p>
+<div class="image-container">
+<div style='width:50%;margin-right:5px;'>
+        <img decoding="async" src="../media/ipadapter-basepic.png" alt="Description of image 1">
+    </div>
+<div style='width:50%;margin-left:5px;'>
+        <img decoding="async" src="../media/only-ipadapter.png" alt="Description of image 2">
+    </div>
+</div>
+<style>
+    .image-container {
+        display: flex;
+        width: 100%;
+        justify-content: space-bewteen;</p>
+<p>    }
+</style>
+<p>The generated character exhibits not only similar hair color and pose but also demonstrates a commendable level of fidelity in reproducing the attire.</p>
+<p>Subsequently, we add another image to ControlNet, selecting Canny as the control type. It is advisable to modestly lower the control parameters, approximately around 0.7. Click the generate button to initiate the process. </p>
+<p><img decoding="async" src="../media/SD_Canny-1024x835.png" ></p>
+<p>Click Generate:<br />
+From left to right, the pictures are: reference picture, base picture, and picture with IP-Adapter</p>
+<p><img decoding="async" src="../media/picset-canny.png"></p>
+<p>We can see that the generated character images match the poses in the reference pictures, and the artistic style remains consistent.<br />
+Next, let's change to another image, choose the SoftEdge mode for generation, and the results are equally satisfying.</p>
+<p><img decoding="async" src="../media/picset-softedge-1024x542.png"></p>
+<h2>Add Prompt</h2>
+<p>Now let's try to add some prompts.Here I have a  gritty fantasy knight in heavy armor and I want to see how it would look like if I put the armor on the girl.</p>
+<p>We used the following prompts:</p>
+<blockquote>
+<p>mecha, cool girl, HDR, best quality<br />
+Negative prompt: bad quality, easy generated</p>
+</blockquote>
+<p>And the generation parameters are shown below:</p>
+<p><img decoding="async" src="../media/Prompt-1024x445.png" /></p>
+<p>The pictures highlight the difference between using prompts alone, and a combination of prompts and IP-Adapter.</p>
+<p><img decoding="async" src="../media/picset-ip-prompt-1024x350.png" /></p>
+<p>From left to right, the pictures are: reference picture, base picture, picture with prompt, picture with prompt and IP-Adapter. </p>
+
+</body></html>

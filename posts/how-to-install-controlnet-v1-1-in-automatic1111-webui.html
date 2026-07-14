@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Install ControlNet (v1.1) in Automatic1111 WebUI</title>
+<style>
+ body{max-width:46rem;margin:0 auto;padding:2rem 1.25rem;
+      font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1a1a1a}
+ img{max-width:100%;height:auto}
+ pre{overflow-x:auto;background:#f6f8fa;padding:1rem;border-radius:6px}
+ a{color:#0b6bcb}
+ .meta{color:#666;font-size:.9rem}
+ hr{border:0;border-top:1px solid #e5e5e5;margin:2rem 0}
+</style></head><body>
+<p><a href="../index.html">&larr; All posts</a></p>
+<h1>How to Install ControlNet (v1.1) in Automatic1111 WebUI</h1>
+<p class="meta">Tue Jun 20 2023</p>
+<hr>
+<p>Installing ControlNet in <a href="https://github.com/AUTOMATIC1111/stable-diffusion-webui">Automatic1111 WebUI</a> (WebUI v1.3.2 is used in this tutorial) is very simple with only two steps:</p>
+<ul>
+<li>Install the ControlNet extenstion for Automatic1111 WebUI from <a href="https://github.com/Mikubill/sd-webui-controlnet">https://github.com/Mikubill/sd-webui-controlnet</a></li>
+<li>Download the ControlNet (v1.1) models from Huggingface: <a href="https://huggingface.co/lllyasviel/ControlNet-v1-1">https://huggingface.co/lllyasviel/ControlNet-v1-1</a></li>
+</ul>
+<h2>Step 1: Install Extension</h2>
+<ul>
+<li>Start WebUI --&gt; click the &quot;Extension&quot; tab --&gt; choose the &quot;Available&quot; sub-tab --&gt; click the &quot;Load from&quot; button  --&gt; enter &quot;controlnet&quot; in the &quot;Search&quot; box --&gt; find &quot;sd-webui-controlnet&quot; and click the &quot;Install&quot; button as shown below:</li>
+</ul>
+<p><img decoding="async" src="../media/webiui-controlnet-extension.png"/></p>
+<ul>
+<li><strong>Restart WebUI</strong> by navigating to the &quot;Installed&quot; sub-tab and click on &quot;Apply and restart UI&quot; button:</li>
+</ul>
+<p><img decoding="async" src="../media/extension-restart.png"/></p>
+<ul>
+<li>Now you should see the ControlNet dropdown on the txt2img tab:</li>
+</ul>
+<p><img decoding="async" src="../media/controlnet-dropdown.png"/></p>
+<h2>Step 2: Download Models</h2>
+<p>You need to download ControlNet model files (about 1.45G each and 16 models/about 24G in total) before being able to use ControlNet - note that you can only choose to download the models you want to use to save time and disk space.</p>
+<h3>(Tedious) Manual Download</h3>
+<p>Go to <a href="https://huggingface.co/lllyasviel/ControlNet-v1-1">https://huggingface.co/lllyasviel/ControlNet-v1-1</a> and download all models files with file extension <code>.pth</code> and put those files into ControlNet extension's models folder: <code>stable-diffusion-webui/extensions/sd-webui-controlnet/models</code> <strong>or</strong> A1111 WebUI's models folder at<code>stable-diffusion-webui\models\ControlNet</code>.</p>
+<p><img decoding="async" src="../media/hf-controlnet.png"/></p>
+<h3>(Easy) Download via batchlinks-webui Extension</h3>
+<p>You can also install <a href="https://github.com/etherealxx/batchlinks-webui">https://github.com/etherealxx/batchlinks-webui</a> to download the models. Simply put the following text into the &quot;Links&quot; box and click &quot;Download All&quot;, which will download the models to ControlNet extension's models folder: <code>stable-diffusion-webui/extensions/sd-webui-controlnet/models</code></p>
+<pre><code>#controlnet
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11e_sd15_ip2p.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11e_sd15_shuffle.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11f1e_sd15_tile.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11f1p_sd15_depth.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_canny.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_inpaint.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_lineart.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_lineart.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_mlsd.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_mlsd.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_normalbae.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_openpose.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_scribble.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_seg.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15_softedge.pth
+https://huggingface.co/lllyasviel/ControlNet-v1-1/resolve/main/control_v11p_sd15s2_lineart_anime.pth</code></pre>
+<p><img decoding="async" src="../media/download-controlnet-models.png"/></p>
+<p>Then, you should see the models in the <code>txt2img</code> tab:</p>
+<p><img decoding="async" src="../media/controlnet-models.png" /></p>
+<p>Congratulations, you have successfully installed ControlNet in Automatic1111 WebUI. Next, we do a simple test to make sure ControlNet is working.</p>
+<h2>Testing</h2>
+<p>We will test the OpenPose model using the following image from <a href="https://unsplash.com/photos/pSUALkaLu6Q">Unsplash</a> as the reference image - you can right click and save the image to your computer:</p>
+<p><img decoding="async" src="../media/dance.jpg"/></p>
+<p>We just use a simple prompt &quot;a man dancing on the moon&quot; with the vanilla stable diffusion v1.5 base model and all default settings to generate 4 images - your results might be different but the point is that the poses are all different and random:</p>
+<p><img decoding="async" src="../media/grid-0000.png"/></p>
+<p>Now, let's enable the ControlNet by loading the reference image above, tick the &quot;Enable&quot; option, and choose the &quot;openpose_full&quot; preprocessor and corresponding model:</p>
+<p><img decoding="async" src="../media/openpose-test.png"/></p>
+<p>Use the same prompt and parameters and generate 4 new images and now all poses are following the reference image pose - yes, ControlNet is working!</p>
+<p><strong>Please ignore the scary faces for now - we will have another tutorial to fix that ^_^</strong></p>
+<p><img decoding="async" src="../media/grid-0001.png"/></p>
+
+</body></html>

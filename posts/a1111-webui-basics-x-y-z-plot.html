@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[SD WebUI Basics]: X/Y/Z Plot</title>
+<style>
+ body{max-width:46rem;margin:0 auto;padding:2rem 1.25rem;
+      font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1a1a1a}
+ img{max-width:100%;height:auto}
+ pre{overflow-x:auto;background:#f6f8fa;padding:1rem;border-radius:6px}
+ a{color:#0b6bcb}
+ .meta{color:#666;font-size:.9rem}
+ hr{border:0;border-top:1px solid #e5e5e5;margin:2rem 0}
+</style></head><body>
+<p><a href="../index.html">&larr; All posts</a></p>
+<h1>[SD WebUI Basics]: X/Y/Z Plot</h1>
+<p class="meta">Sat Jun 24 2023</p>
+<hr>
+<p>X/Y/Z plot is a script that creates grids of images with varying parameters, which can be found in the 'Script' dropdown on the 'txt2img' tab as shown below:</p>
+<p><img decoding="async" src="../media/xyz-1.png" /></p>
+<p>In this tutorial, you will learn X/Y/Z plot by generating the following image grids, which help compare the effects of two parameters, i.e., Steps (X) and Sampler (Y) across two different models (Z) - check out our <a href="https://replicable.art/learn/basic-stable-diffusion-text2image-parameters">tutorial on basic parameters</a> if needed. The following prompt is used:</p>
+<blockquote>
+<p><strong>Bird's-eye view of  a fantasy castle with red roofs surrounded by woods and built on an island</strong></p>
+</blockquote>
+<p>which is a simplified prompt of this <a href="https://replicable.art/asset/6491a9e1950cdf49b1240e30">image</a>.</p>
+<p><img decoding="async" src="../media/xyz_grid-0024-1128003648-min.png" /></p>
+<p>Let's start by creating a X plot to check how different values of <strong>Steps</strong> affect the generation results:</p>
+<p><img decoding="async" src="../media/xplot.png" /><br />
+<img decoding="async" src="../media/xyz_grid-0000-189372822-min.png" /></p>
+<p>Here, the Step values are specified as discrete integers seperated by commas: <code>1,7,25,35,50</code>.</p>
+<p>You can also specify range for numerical values as follows:</p>
+<ul>
+<li>Simple ranges:</li>
+</ul>
+<pre><code>1-5 = 1, 2, 3, 4, 5</code></pre>
+<ul>
+<li>Ranges with <strong>increment</strong> in bracket <code>()</code>:</li>
+</ul>
+<pre><code>1-10 (+3) = 1, 4, 7, 10
+10-5 (-2) = 10, 8, 6
+1-3 (+0.5) = 1, 1.5, 2, 2.5, 3</code></pre>
+<ul>
+<li>Ranges with the <strong>count</strong> in square brackets <code>[]</code>:</li>
+</ul>
+<pre><code>1-10 [5] = 1, 3, 5, 7, 10
+0.0-1.0 [6] = 0.0, 0.2, 0.4, 0.6, 0.8, 1.0</code></pre>
+<p>Next, let's create a X/Y Plot by using the same Steps values for X and add three different Samplers as Y:</p>
+<p><img decoding="async" src="../media/xyplot-values-1.png"  /><br />
+<img decoding="async" src="../media/xyplot-min.png"  /></p>
+<p>In the same way, you can create a the X/Y/Z shown in the begining of this tutorial by reusing the values for X and Y and setting the Z values to two different models:</p>
+<p><img decoding="async" src="../media/xyzplot.png" /></p>
+<p>Prompt S/R (Search/Replace) is another very useful X/Y/Z plot, which can help test different prompts by replacing certain word/phrase of the prompt.</p>
+<p>For example, the color of the castle roof is red and you want to try different colors, such as purple and blue. Prompt S/R can search the word '<strong>red</strong>' in the prompt and replace it with '<strong>purpule</strong>' and '<strong>blue</strong>' to generate two new prompts.</p>
+<p>The syntax is simple:</p>
+<p><code>red,purple,blue</code></p>
+<ul>
+<li>The first word/phase (red in this case) is the one you want to search in the prompt. If no match can be found, you will run into the following error:
+<pre><code>&quot;RuntimeError: Prompt S/R did not find xxx in prompt or negative prompt.&quot;</code></pre>
+</li>
+<li>The remaining words/phases seperated by commas (purple and blue in this case) will replace the first word/phase to generate new prompts</li>
+</ul>
+<p><img decoding="async" src="../media/promptsr.png" /></p>
+<p>The resulting image grid is as follows (the base model is <a href="https://civitai.com/models/4823/deliberate">deliberate_v2</a>) with the following corresponding prompts</p>
+<ul>
+<li>Bird's-eye view of  a fantasy castle with <strong>red</strong> roofs surrounded by woods and built on an island</li>
+<li>Bird's-eye view of  a fantasy castle with <strong>purple</strong> roofs surrounded by woods and built on an island</li>
+<li>Bird's-eye view of  a fantasy castle with <strong>blue</strong> roofs surrounded by woods and built on an island</li>
+</ul>
+<p><img decoding="async" src="../media/xyz_grid-0000-2505446635-min.png" /></p>
+<p>As a practice, see whether you can generate the following image grid:</p>
+<p><img decoding="async" src="../media/xyz_grid-0002-2999458801-min.png" /></p>
+<p>Hint: the full parameter for this image grid is:</p>
+<pre><code>Bird&#039;s-eye view of a fantasy castle with red roofs surrounded by woods and built on an island
+Steps: 20, Sampler: Euler a, CFG scale: 7, Seed: 2999458801, Size: 512x512, Model hash: 9aba26abdf, Model: deliberate_v2, Script: X/Y/Z plot, X Type: Prompt S/R, X Values: &quot;castle with red roofs, spaceship, city&quot;, Version: v1.3.2</code></pre>
+<p>We hope now you can conduct parameter/prompt experiments with the help of X/Y/Z plots - thanks for reading!</p>
+
+</body></html>
